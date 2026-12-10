@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 43a62619174929e4990c5a5c44a1c2ef, type: 3}
+  m_Name: PlatformSettings
+  m_EditorClassIdentifier: Assembly-CSharp::PlatformSettings
+  minWidth: 1.2
+  maxWidth: 2
+  minVerticalGap: 1.8
+  maxVerticalGap: 2.1
+  maxHorizontalGap: 2.5
+  spawnAheadDistance: 3
+  recycleDistance: 3
+  initialPoolSize: 20

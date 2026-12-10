@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!78 &1
+TagManager:
+  serializedVersion: 3
+  tags: []
+  layers:
+  - Default
+  - TransparentFX
+  - Ignore Raycast
+  - 
+  - Water
+  - UI
+  - Player
+  - Ground
+  - Platform
+  - Boundary
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  m_SortingLayers:
+  - name: Default
+    uniqueID: 0
+    locked: 0
+  - name: Background
+    uniqueID: 137453057
+    locked: 0
+  - name: FarClouds
+    uniqueID: 3370402167
+    locked: 0
+  - name: NearClouds
+    uniqueID: 1834164751
+    locked: 0
+  - name: Water
+    uniqueID: 3018652329
+    locked: 0
+  - name: Environment
+    uniqueID: 1518284953
+    locked: 0
+  - name: Platforms
+    uniqueID: 3523109147
+    locked: 0
+  - name: Player
+    uniqueID: 2333697645
+    locked: 0
+  - name: VFX
+    uniqueID: 1177836271
+    locked: 0
+  m_RenderingLayers:
+  - Default
