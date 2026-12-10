@@ -13,7 +13,7 @@ public class PlatformSettings : ScriptableObject
     public float minVerticalGap = 0.8f;
     public float maxVerticalGap = 1.5f;
     public float maxHorizontalGap = 1.8f;
-
+    public float minHorizontalGap = 0f;
     [Header("Generation")]
     public float spawnAheadDistance = 3f;
     public float recycleDistance = 3f;

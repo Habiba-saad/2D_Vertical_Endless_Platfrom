@@ -3,6 +3,7 @@ using UnityEngine;
 public static class PlayerProfileManager
 {
     public static GameMode SelectedMode { get; private set; }
+    = GameMode.Accessible;
 
     public static VisionStatus Vision { get; private set; }
         = VisionStatus.Undisclosed;

@@ -15,10 +15,10 @@ TagManager:
   - Ground
   - Platform
   - Boundary
-  - 
-  - 
-  - 
-  - 
+  - Clouds_Far
+  - Clouds_Near
+  - Hills
+  - Foreground
   - 
   - 
   - 

@@ -17,6 +17,9 @@ public class PlatformGenerator : MonoBehaviour
     [SerializeField] private float wallInset = 0.5f;
     [SerializeField] private float wallPadding = 0.1f;
 
+    [Header("AI - Adaptive Difficulty")]
+    [SerializeField] private AdaptiveDifficultyManager dda;
+
     private Vector2 lastPlatformPosition;
     private int nextPlatformID;
 
@@ -26,14 +29,44 @@ public class PlatformGenerator : MonoBehaviour
 
         lastPlatformPosition = startingPoint.position;
 
+        if (dda != null)
+        {
+            dda.Initialize(
+                settings.minWidth,
+                settings.maxWidth,
+                settings.minVerticalGap,
+                settings.maxVerticalGap,
+                settings.minHorizontalGap,
+                settings.maxHorizontalGap
+            );
+        }
+
         GeneratePlatforms();
     }
 
     private void Update()
     {
         GeneratePlatforms();
-
         RecycleOldPlatforms();
+    }
+
+    private float[] ActiveBounds()
+    {
+        if (dda != null &&
+            dda.TryGetBounds(out float[] bounds))
+        {
+            return bounds;
+        }
+
+        return new float[]
+        {
+            settings.minWidth,
+            settings.maxWidth,
+            settings.minVerticalGap,
+            settings.maxVerticalGap,
+            settings.minHorizontalGap,
+            settings.maxHorizontalGap
+        };
     }
 
     private void GeneratePlatforms()
@@ -53,18 +86,28 @@ public class PlatformGenerator : MonoBehaviour
 
     private void GenerateNextPlatform()
     {
+        float[] bounds = ActiveBounds();
+
         float width = Random.Range(
-            settings.minWidth,
-            settings.maxWidth
+            bounds[0],
+            bounds[1]
         );
 
-        Vector2 position = CalculateNextPosition(width);
+        Vector2 position = CalculateNextPosition(
+            width,
+            bounds
+        );
 
         Platform platform = platformPool.GetPlatform(
             nextPlatformID,
             position,
             width
         );
+
+        if (dda != null)
+        {
+            dda.StampPlatform(platform);
+        }
 
         registry.RegisterPlatform(platform);
 
@@ -73,47 +116,69 @@ public class PlatformGenerator : MonoBehaviour
         nextPlatformID++;
     }
 
-    private Vector2 CalculateNextPosition(float width)
+    private Vector2 CalculateNextPosition(
+        float width,
+        float[] bounds)
     {
         float verticalGap = Random.Range(
-            settings.minVerticalGap,
-            settings.maxVerticalGap
-        );
-
-        float horizontalGap = Random.Range(
-            -settings.maxHorizontalGap,
-            settings.maxHorizontalGap
+            bounds[2],
+            bounds[3]
         );
 
         float halfCameraWidth =
             gameCamera.orthographicSize *
             gameCamera.aspect;
 
-        float margin = wallInset + wallPadding;
-
         float minX =
             gameCamera.transform.position.x -
             halfCameraWidth +
-            margin + width / 2f;
+            wallInset +
+            wallPadding +
+            width / 2f;
 
         float maxX =
             gameCamera.transform.position.x +
             halfCameraWidth -
-            margin - width / 2f;
+            wallInset -
+            wallPadding -
+            width / 2f;
 
-        float newX = minX <= maxX
-            ? Mathf.Clamp(
+        float newX;
+
+        if (minX > maxX)
+        {
+            newX = (minX + maxX) / 2f;
+        }
+        else if (dda != null && dda.TryGetBounds(out _))
+        {
+            newX = AdaptiveDifficultyManager.ChooseX(
+                lastPlatformPosition.x,
+                bounds[4],
+                bounds[5],
+                minX,
+                maxX
+            );
+        }
+        else
+        {
+            float horizontalGap = Random.Range(
+                -settings.maxHorizontalGap,
+                settings.maxHorizontalGap
+            );
+
+            newX = Mathf.Clamp(
                 lastPlatformPosition.x + horizontalGap,
                 minX,
                 maxX
-            )
-            : gameCamera.transform.position.x;
+            );
+        }
 
         float newY =
             lastPlatformPosition.y + verticalGap;
 
         return new Vector2(newX, newY);
     }
+
     private void RecycleOldPlatforms()
     {
         float cameraBottom =
